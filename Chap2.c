@@ -6,13 +6,15 @@ void print_ranges();
 int htoi(const char s[]);
 unsigned setbits(unsigned x, int p, int n, unsigned y);
 unsigned invert(unsigned x, int p, int n);
+unsigned rightrot(unsigned x, int n);
 
 int main()
 {
     // print_ranges();
     // printf("%d\n", htoi("0x1A3"));
     // printf("%u\n", setbits(0b010110u,  4, 3, 0b110011u));
-    printf("%u\n", invert(0b110110u, 4, 3));
+    // printf("%u\n", invert(0b110110u, 4, 3));
+    printf("%u\n", rightrot(0b1010110u, 3));
     
     return 0;
 }
@@ -122,4 +124,20 @@ unsigned invert(unsigned x, int p, int n)
     printf("%u\n", bit_mask);
 
     return x ^ field;
+}
+
+// E2.8
+unsigned rightrot(unsigned x, int n)
+{
+    unsigned w = sizeof(unsigned) * CHAR_BIT; ;
+    n = n % w; // means how many bits to rotate after removing full 32-bits
+
+    return (x >> n) | (x << (w-n));
+}
+
+// E2.9
+int lower(int c)
+{
+    return (c >= 'A' && c <= 'Z') ? (c = 'a' - 'A') : c;
+
 }
