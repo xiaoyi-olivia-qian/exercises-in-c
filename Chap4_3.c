@@ -13,19 +13,38 @@ void push(double);
 double pop(void);
 int getch(void);
 void ungetch(int);
+int print(void);
+void duplicate(void);
+void swap(void);
+void clear(void);
+void ungetchs(const char []);
 
 int sp = 0;
 double val[MAXVAL];
 char buf[BUFSIZE];
 int bufp = 0;
+double last = 0; 
+double vars[26];
 
 int main()
 {
     int type;
     double op2;
     char s[MAXOP];
+    int assign = 0;
 
     while ((type = getop(s)) != EOF) {
+        if (assign) {
+            if (type >= 'a' && type <= 'z') {
+                if (sp > 0)
+                    vars[type - 'a'] = val[sp-1];
+                else 
+                    printf("error: stack empty");
+            } else  
+                printf("error: = must be followe by a variable a-z\n");
+            assign = 0;
+            continue;
+        }
         switch (type) {
         case NUMBER:
             push(atof(s));
@@ -46,6 +65,9 @@ int main()
                 push(pop() / op2);
             else
                 printf("error: zero divisor\n");
+            break;
+        case '=':
+            assign = 1;
             break;
         case '%':
             op2 = pop();
@@ -96,6 +118,7 @@ void ungetch(int c) /* push character back on input */
         buf[bufp++] = c;
 }
 
+
 /* getop: get next character or numeric operand */
 int getop(char s[])
 {
@@ -128,4 +151,53 @@ int getop(char s[])
     if (c != EOF)
         ungetch(c);
     return NUMBER;
+}
+
+int print()
+{
+    if (sp > 0) {
+        last = val[sp-1];
+        printf("%f", val[sp-1]);
+    }
+        
+    else 
+        printf("error: stack empty\n");
+}
+
+void duplicate() 
+{
+    if (sp == 0) 
+        printf("error: stack empty");
+    else if (sp >= MAXVAL)
+        printf("error: stack full");
+    else {
+        val[sp] = val[sp-1];
+        sp++;
+    }
+}
+
+void swap()
+{
+    if (sp == 0)
+        printf("error: empty stack");
+    else if (sp < 2)
+        printf("error: less then 2 elements");
+    else {
+        double tmp = val[sp-2];
+        val[sp-2] = val[sp-1];
+        val[sp-1] = tmp;
+    }
+}
+
+void clear()
+{
+    sp = 0;
+}
+
+void ungetchs(const char s[])
+{
+    int len = strlen(s);
+
+    while (len < 0)
+        ungetch(s[--len]);
 }
