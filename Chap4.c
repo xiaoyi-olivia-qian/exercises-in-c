@@ -4,13 +4,19 @@
 
 int strindex(char s[], char t[]);
 double atof(const char s[]);
+void itoa(int n, char s[]);
+int digits(int n, char s[], int i);
 
 
 int main()
 {
+    char s[12];
     // printf("%d\n", strindex("hellow worldx", "ldx"));
-    printf("%f\n", atof("123.45e-1"));
+    // printf("%f\n", atof("123.45e-1"));
     
+    itoa(123, s);  
+    printf("%s\n", s);
+
     return 0;
 }
 
@@ -86,4 +92,21 @@ double atof(const char s[])
         }
     }
     return val;
+}
+
+// 4.12
+
+int digits(int n, char s[], int i)
+{
+    if (n / 10)
+        i = digits(n/10, s, i);
+    s[i++] = n%10 + '0';
+    return i;
+}
+void itoa(int n, char s[])
+{    
+    int i = 0;
+    i = digits(n, s, i);
+
+    s[i] = '\0';
 }

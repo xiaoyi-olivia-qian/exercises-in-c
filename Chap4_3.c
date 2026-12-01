@@ -122,34 +122,45 @@ void ungetch(int c) /* push character back on input */
 /* getop: get next character or numeric operand */
 int getop(char s[])
 {
+    static int lastc;
+    static int have = 0;
+
     int i, c, nxt;
-    while ((s[0] = c = getch()) == ' ' || c == '\t')
-        ;
+
+    if (have) {
+        c = lastc;
+        have = 0;
+    } else
+        c = getchar();
+
+    while (c == ' ' || c == '\t')
+        c = getchar();
+    s[0] = c;
     s[1] = '\0';
     i = 0;
+
     if (c == '-') {
-        nxt = getch();
-        if (isdigit(nxt) || nxt == '.') {
-            s[++i] = c = nxt;
+        c = getchar();
+        if (isdigit(c) || nxt == '.') {
+            s[++i] = c;
         } else {
-            if (nxt != EOF) {
-                ungetch(nxt);
-            }
+            lastc = c;
+            have = 1;
             return '-';
         }
     } else if (!isdigit(c) && c != '.')
         return c; /* not a number */
 
     if (isdigit(c)) /* collect integer part */
-        while (isdigit(s[++i] = c = getch()))
+        while (isdigit(s[++i] = c = getchar()))
             ;
     if (c == '.') /* collect fraction part */
-        while (isdigit(s[++i] = c = getch()))    
+        while (isdigit(s[++i] = c = getchar()))    
             ;
 
     s[i] = '\0';
-    if (c != EOF)
-        ungetch(c);
+    lastc = c;
+    have = 1;
     return NUMBER;
 }
 
