@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <limits.h>
 #include <ctype.h>
+#include <string.h>
 
 int strindex(char s[], char t[]);
 double atof(const char s[]);
 void itoa(int n, char s[]);
 int digits(int n, char s[], int i);
+void reverse(char s[], int i, int j);
 
 
 int main()
@@ -14,8 +16,12 @@ int main()
     // printf("%d\n", strindex("hellow worldx", "ldx"));
     // printf("%f\n", atof("123.45e-1"));
     
-    itoa(123, s);  
-    printf("%s\n", s);
+    // itoa(123, s);  
+    // printf("%s\n", s);
+
+    char a[] = "abcd";
+    reverse(a, 0, strlen(a)-1);
+    printf("%s", a);
 
     return 0;
 }
@@ -109,4 +115,16 @@ void itoa(int n, char s[])
     i = digits(n, s, i);
 
     s[i] = '\0';
+}
+
+// 4.13
+void reverse(char s[], int i, int j)
+{
+    char tmp;
+    if (i < j) {
+        tmp = s[i];
+        s[i] = s[j];
+        s[j] = tmp;
+        reverse(s, i+1, j-1);
+    }
 }
