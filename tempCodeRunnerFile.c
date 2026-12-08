@@ -1,2 +1,2 @@
 
-    //     int bars = letters[i]+1;
+//         c = getc();
