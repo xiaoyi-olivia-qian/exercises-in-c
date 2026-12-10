@@ -190,3 +190,20 @@ int iskeyword(char *w)
 //     *w = '\0';
 //     return word[0];
 // }
+
+// 6.3
+struct nlist *undefine(char *key)
+{
+    struct nlist **pp, *np;
+
+    for (pp = &hashtab[hash(name)]; (np = *pp) != NULL; pp = &np->next) {
+        if (strcmp(name, np->name) == 0) {
+            *pp = np->next;    /* unlink, works for first or middle */
+            free(np->name);
+            free(np->defn);
+            free(np);
+            return 0;
+        }
+    }
+    return -1;
+}
