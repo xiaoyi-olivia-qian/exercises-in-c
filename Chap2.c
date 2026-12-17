@@ -8,12 +8,14 @@ unsigned setbits(unsigned x, int p, int n, unsigned y);
 unsigned invert(unsigned x, int p, int n);
 unsigned rightrot(unsigned x, int n);
 
-int main()
+int main(int argc, char *argv[])
 {
     // print_ranges();
     // printf("%d\n", htoi("0x1A3"));
     // printf("%u\n", setbits(0b010110u,  4, 3, 0b110011u));
     // printf("%u\n", invert(0b110110u, 4, 3));
+    for (int i = 0; i < argc; i++)
+        printf("argv[%d] = %s\n", i, argv[i]);
     printf("%u\n", rightrot(0b1010110u, 3));
     
     return 0;
