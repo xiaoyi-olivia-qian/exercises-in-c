@@ -16,16 +16,17 @@ struct Node
     struct Node *next;
 };
 
-struct Node *arr_pt;
-int *avail_space_pt;
+struct Node *ARR_HEAD;
 int *SIZE;
 
 
 
 int encode(int key);
-void insert(int key, int value);
+void insert(int key, int value, struct Node *arr_head);
 struct Node *createNode(int key, int value);
 void resize(int new_size);
+void initializeNode(struct Node *node);
+void initializeArray(struct Node *node);
 
 
 
@@ -33,11 +34,15 @@ int main(int argc, char *argv[])
 {  
     int arr_size = 7;
     SIZE = &arr_size;
-    struct Node arr[*SIZE];
-    arr_pt = &arr[0];
+    struct Node arr[*SIZE]; // Create an array of Node structs with size 7
+    ARR_HEAD = &arr[0];
+    initializeArray(ARR_HEAD);
 
-    insert(5, 8);
-    insert(5, 10);
+    insert(5, 8, ARR_HEAD);
+    // insert(5, 10, ARR_HEAD);
+    // insert(12, 15, ARR_HEAD);
+    resize(11);
+    insert(5, 20, ARR_HEAD);
 
     return 0;
 }
@@ -51,19 +56,19 @@ int encode(int key)
 
 
 // /*To insert key-val pair into the array based on index enconding; */
-void insert(int key, int value)
+void insert(int key, int value, struct Node *arr_head)
 {
     printf("in insert");
     int index;
-    struct Node *dummy_arr_pt;
+    struct Node *dummy_ll_head;
 
 
     index = encode(key);
-    dummy_arr_pt = arr_pt + index;
+    dummy_ll_head = arr_head + index;
     
-    if ((dummy_arr_pt) != NULL) {
-        struct Node *tmp = dummy_arr_pt;
-        if (tmp->key < 0 || tmp->key >= *SIZE) { // the node is dummy node, so we can insert the key-value pair here
+    if ((dummy_ll_head) != NULL) {
+        struct Node *tmp = dummy_ll_head;
+        if (tmp->key == -1) { // the node is dummy node, so we can insert the key-value pair here
             tmp->key = key;
             tmp->val = value;
             tmp->next = NULL;
@@ -89,7 +94,35 @@ struct Node *createNode(int key, int value)
 
 void resize(int new_size)
 {
-    *SIZE = new_size;
-    
+    struct Node *prev_head = ARR_HEAD;
+    struct Node new_arr[new_size];
+    int prev_size = *SIZE;
+    SIZE = &new_size;
+    struct Node *new_arr_head = &new_arr[0];
+    initializeArray(new_arr_head);
 
+    for (int i = 0; i < prev_size; i++) {
+        struct Node *tmp = prev_head + i;
+        while (tmp != NULL) {
+            insert(tmp->key, tmp->val, new_arr_head);
+            tmp = tmp->next;
+        }
+    }
+
+    printf("Resized the array to new size: %d\n", *SIZE);
+    return;
+}
+
+void initializeNode(struct Node *node)
+{
+    node->key = -1; // Initialize key to -1 to indicate it's a dummy node
+    node->val = 0;  // Initialize value to 0
+    node->next = NULL; // Initialize next pointer to NULL
+}
+
+void initializeArray(struct Node *arr_head)
+{
+    for (int i = 0; i < *SIZE; i++) {
+        initializeNode(arr_head + i);
+    }
 }
